@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PAI Northern Thai Kitchen — A Michelin Guide Restaurant in Toronto. Authentic Northern Thai cuisine, Khao Soi, and more.">
+  <title>PAI Northern Thai Kitchen | อ.ปาย | Michelin Guide Restaurant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Montserrat:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============================================
+       TOP HEADER BAR
+       ============================================ -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#" class="brand-logo" aria-label="PAI Northern Thai Kitchen Home">
+        <span class="logo-rustic">PAI</span>
+        <span class="logo-thai">อ.ปาย</span>
+      </a>
+
+      <nav class="header-actions" aria-label="Primary Actions">
+        <button class="btn btn-primary btn-location" type="button">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          SELECT A LOCATION
+        </button>
+        <button class="btn btn-outline btn-order" type="button">ORDER</button>
+        <button class="btn btn-outline btn-reserve" type="button">RESERVE</button>
+        <button class="hamburger-trigger" id="hamburgerTrigger" type="button" aria-label="Open Menu" aria-expanded="false">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============================================
+       OFF-CANVAS MOBILE MENU DRAWER
+       ============================================ -->
+  <div class="off-canvas-overlay" id="offCanvasOverlay" aria-hidden="true"></div>
+  <aside class="off-canvas-drawer" id="offCanvasDrawer" aria-hidden="true" role="dialog" aria-label="Navigation Menu">
+    <div class="drawer-header">
+      <span class="brand-logo drawer-logo">
+        <span class="logo-rustic">PAI</span>
+        <span class="logo-thai">อ.ปาย</span>
+      </span>
+      <button class="drawer-close" id="drawerClose" type="button" aria-label="Close Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <nav class="drawer-nav" aria-label="Mobile Navigation">
+      <a href="#hero" class="drawer-link" data-close-drawer>Home</a>
+      <a href="#about" class="drawer-link" data-close-drawer>About</a>
+      <a href="#menus" class="drawer-link" data-close-drawer>Menus</a>
+      <a href="#catering" class="drawer-link" data-close-drawer>Catering</a>
+      <a href="#gift-cards" class="drawer-link" data-close-drawer>Gift Cards</a>
+      <a href="#cookbook" class="drawer-link" data-close-drawer>Cookbook</a>
+      <a href="#sister-restaurants" class="drawer-link" data-close-drawer>Sister Restaurants</a>
+      <div class="drawer-divider"></div>
+      <a href="#" class="drawer-link drawer-link--cta" data-close-drawer>Order Now</a>
+      <a href="#" class="drawer-link drawer-link--cta" data-close-drawer>Reserve a Table</a>
+    </nav>
+    <div class="drawer-footer">
+      <p class="drawer-location"><strong>Downtown</strong> — 18 Duncan St, Toronto</p>
+      <p class="drawer-location"><strong>Uptown</strong> — 1515 Bayview Ave, Toronto</p>
+      <a href="tel:+14169014724" class="drawer-phone">+1 (416) 901-4724</a>
+    </div>
+  </aside>
+
+  <!-- ============================================
+       IMMERSIVE HERO CAROUSEL / BANNER
+       ============================================ -->
+  <section class="hero-carousel" id="hero" aria-label="Featured Dishes">
+    <div class="carousel-track" id="carouselTrack">
+      <div class="carousel-slide carousel-slide--active" style="background-image: url('https://images.unsplash.com/photo-1562565652-a0d8f0c59eb3?w=1600&q=80');" aria-label="Authentic Northern Thai Dishes"></div>
+      <div class="carousel-slide" style="background-image: url('https://images.unsplash.com/photo-1569562211093-4ed0d0758f12?w=1600&q=80');" aria-label="Khao Soi Noodle Soup"></div>
+      <div class="carousel-slide" style="background-image: url('https://images.unsplash.com/photo-1559314809-0d155014e29e?w=1600&q=80');" aria-label="Thai Street Food Spread"></div>
+      <div class="carousel-slide" style="background-image: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1600&q=80');" aria-label="Colorful Thai Platter"></div>
+    </div>
+
+    <!-- Carousel Indicators -->
+    <div class="carousel-indicators" id="carouselIndicators" aria-label="Slide Navigation">
+      <button class="indicator indicator--active" data-slide="0" aria-label="Slide 1" aria-current="true"></button>
+      <button class="indicator" data-slide="1" aria-label="Slide 2"></button>
+      <button class="indicator" data-slide="2" aria-label="Slide 3"></button>
+      <button class="indicator" data-slide="3" aria-label="Slide 4"></button>
+    </div>
+
+    <!-- Hero Overlay Content -->
+    <div class="hero-overlay">
+      <div class="hero-badge">MICHELIN GUIDE</div>
+      <h1 class="hero-title">A MICHELIN GUIDE<br>RESTAURANT</h1>
+      <p class="hero-subtitle">Authentic Northern Thai Cuisine in the Heart of Toronto</p>
+      <a href="#about" class="btn btn-hero-cta">LEARN MORE</a>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="scroll-indicator" aria-hidden="true">
+      <span class="scroll-text">SCROLL</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       CAMPAIGN BLOCK: SUMMERLICIOUS
+       ============================================ -->
+  <section class="campaign-section" id="campaign" aria-label="Summerlicious Campaign">
+    <div class="container">
+      <div class="campaign-card" data-animate="fade-up">
+        <div class="campaign-badge">FEATURED EVENT</div>
+        <h2 class="campaign-title">Summerlicious @ PAI Uptown</h2>
+        <p class="campaign-date">July 3 – 19, 2026</p>
+        <p class="campaign-desc">Experience an exclusive prix fixe menu celebrating the vibrant, soulful flavours of Northern Thailand — curated specially for Toronto's most anticipated summer dining event. Available for both lunch and dinner seatings.</p>
+        <div class="campaign-links">
+          <a href="#" class="campaign-link" data-modal-trigger="lunch-menu">
+            <span class="campaign-link-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </span>
+            Lunch Menu
+          </a>
+          <a href="#" class="campaign-link" data-modal-trigger="dinner-menu">
+            <span class="campaign-link-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+            </span>
+            Dinner Menu
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       ABOUT SECTION
+       ============================================ -->
+  <section class="about-section" id="about" aria-label="About PAI">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image-col" data-animate="fade-right">
+          <div class="about-image" style="background-image: url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&q=80');">
+            <div class="about-image-badge">EST. 2014</div>
+          </div>
+        </div>
+        <div class="about-text-col" data-animate="fade-left">
+          <span class="section-eyebrow">OUR STORY</span>
+          <h2 class="section-title">The Spirit of<br>Northern Thailand</h2>
+          <p class="about-text">PAI Northern Thai Kitchen brings the bold, vibrant, and deeply authentic flavours of Northern Thailand to Toronto's dining scene. Named after the founder's mother, Pai, our restaurant is a tribute to the recipes, techniques, and warmth of traditional Thai home cooking — the kind that fills the kitchen with aromatic herbs, simmering curries, and the unmistakable sizzle of a hot wok.</p>
+          <p class="about-text">Recognized by the Michelin Guide, PAI has become one of Toronto's most celebrated dining destinations. Every dish is prepared from scratch using imported Thai ingredients, house-made curry pastes, and time-honoured recipes passed down through generations. From our legendary Khao Soi to the smoky Gai Tod, each plate tells the story of Northern Thailand's rich culinary heritage.</p>
+          <a href="#" class="btn btn-text-link">READ MORE
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="arrow-icon"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       MENUS SECTION
+       ============================================ -->
+  <section class="menus-section" id="menus" aria-label="Our Menus">
+    <div class="container">
+      <div class="section-header" data-animate="fade-up">
+        <span class="section-eyebrow">EXPLORE</span>
+        <h2 class="section-title section-title--centered">Our Menus</h2>
+      </div>
+      <div class="menu-grid">
+        <a href="#" class="menu-card" data-animate="fade-up" data-delay="0">
+          <div class="menu-card-image" style="background-image: url('https://images.unsplash.com/photo-1569562211093-4ed0d0758f12?w=600&q=80');">
+            <div class="menu-card-overlay">
+              <h3 class="menu-card-title">DINNER</h3>
+              <span class="menu-card-tag">Main Menu</span>
+            </div>
+          </div>
+        </a>
+        <a href="#" class="menu-card" data-animate="fade-up" data-delay="100">
+          <div class="menu-card-image" style="background-image: url('https://images.unsplash.com/photo-1562565652-a0d8f0c59eb3?w=600&q=80');">
+            <div class="menu-card-overlay">
+              <h3 class="menu-card-title">LUNCH</h3>
+              <span class="menu-card-tag">Weekday Specials</span>
+            </div>
+          </div>
+        </a>
+        <a href="#" class="menu-card" data-animate="fade-up" data-delay="200">
+          <div class="menu-card-image" style="background-image: url('https://images.unsplash.com/photo-1559314809-0d155014e29e?w=600&q=80');">
+            <div class="menu-card-overlay">
+              <h3 class="menu-card-title">DRINKS</h3>
+              <span class="menu-card-tag">Cocktails & More</span>
+            </div>
+          </div>
+        </a>
+        <a href="#" class="menu-card" data-animate="fade-up" data-delay="300">
+          <div class="menu-card-image" style="background-image: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80');">
+            <div class="menu-card-overlay">
+              <h3 class="menu-card-title">DESSERTS</h3>
+              <span class="menu-card-tag">Sweet Endings</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       BENTO DECK: CORE NAVIGATION
+       ============================================ -->
+  <section class="bento-section" id="bento" aria-label="Quick Navigation">
+    <div class="container">
+      <div class="bento-grid">
+        <!-- HOME -->
+        <a href="#hero" class="bento-card bento-card--home" data-animate="fade-up" data-delay="0">
+          <div class="bento-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <span class="bento-label">HOME</span>
+        </a>
+        <!-- ABOUT -->
+        <a href="#about" class="bento-card bento-card--about" data-animate="fade-up" data-delay="50">
+          <div class="bento-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          </div>
+          <span class="bento-label">ABOUT</span>
+        </a>
+        <!-- MENUS -->
+        <a href="#menus" class="bento-card bento-card--menus" data-animate="fade-up" data-delay="100">
+          <div class="bento-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          </div>
+          <span class="bento-label">MENUS</span>
+        </a>
+        <!-- CATERING -->
+        <a href="#catering" class="bento-card bento-card--catering" data-animate="fade-up" data-delay="150">
+          <div class="bento-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+          </div>
+          <span class="bento-label">CATERING</span>
+        </a>
+        <!-- GIFT CARDS -->
+        <a href="#gift-cards" class="bento-card bento-card--gift" data-animate="fade-up" data-delay="200">
+          <div class="bento-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+          </div>
+          <span class="bento-label">GIFT CARDS</span>
+        </a>
+        <!-- COOKBOOK -->
+        <a href="#cookbook" class="bento-card bento-card--cookbook" data-animate="fade-up" data-delay="250">
+          <div class="bento-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          </div>
+          <span class="bento-label">COOKBOOK</span>
+        </a>
+        <!-- SISTER RESTAURANTS (spans 2 columns) -->
+        <a href="#sister-restaurants" class="bento-card bento-card--sisters" data-animate="fade-up" data-delay="300">
+          <div class="bento-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <span class="bento-label">SISTER RESTAURANTS</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       CATERING SECTION
+       ============================================ -->
+  <section class="catering-section" id="catering" aria-label="Catering Services">
+    <div class="container">
+      <div class="catering-grid" data-animate="fade-up">
+        <div class="catering-content">
+          <span class="section-eyebrow">CATERING</span>
+          <h2 class="section-title">Bring PAI to<br>Your Event</h2>
+          <p class="catering-text">From intimate gatherings to large-scale corporate events, PAI's catering team delivers the same Michelin-recognized quality and bold Northern Thai flavours directly to your venue. Our curated catering packages feature signature dishes like Khao Soi, Gai Tod, and Som Tum — all prepared fresh and presented beautifully for your guests.</p>
+          <p class="catering-text">We offer flexible menu configurations to suit any occasion: boxed lunches for meetings, family-style feasts for celebrations, and interactive food station setups that bring the energy of a Bangkok night market to your event. Every order includes house-made sauces, fresh herbs, and the attentive service PAI is known for.</p>
+          <a href="#" class="btn btn-primary btn-catering-cta">INQUIRE NOW</a>
+        </div>
+        <div class="catering-image" style="background-image: url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&q=80');"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       GIFT CARDS & COOKBOOK
+       ============================================ -->
+  <section class="gifts-section" id="gift-cards" aria-label="Gift Cards and Cookbook">
+    <div class="container">
+      <div class="gifts-grid">
+        <div class="gift-card-block" data-animate="fade-right">
+          <div class="gift-card-visual">
+            <div class="gift-card-inner">
+              <span class="gift-card-logo">PAI</span>
+              <span class="gift-card-thai">อ.ปาย</span>
+              <span class="gift-card-denom">GIFT CARD</span>
+            </div>
+          </div>
+          <h3 class="gift-card-heading">Give the Gift of PAI</h3>
+          <p class="gift-card-text">Share the flavours of Northern Thailand with someone special. PAI gift cards are available in any denomination and redeemable at both our Downtown and Uptown locations. Perfect for birthdays, anniversaries, corporate gifts, or simply treating a food lover to an unforgettable dining experience.</p>
+          <a href="#" class="btn btn-primary btn-gift">PURCHASE GIFT CARD</a>
+        </div>
+        <div class="cookbook-block" id="cookbook" data-animate="fade-left">
+          <div class="cookbook-visual" style="background-image: url('https://images.unsplash.com/photo-1544947950-f4cb48632a6d?w=600&q=80');">
+            <div class="cookbook-badge">BESTSELLER</div>
+          </div>
+          <h3 class="cookbook-heading">The PAI Cookbook</h3>
+          <p class="cookbook-text">Now you can recreate the magic of PAI's kitchen at home. Our bestselling cookbook features over 100 authentic Northern Thai recipes — from our famous Khao Soi to lesser-known regional treasures — complete with stunning photography, ingredient guides, and the stories behind each dish. A must-have for any serious home cook.</p>
+          <a href="#" class="btn btn-text-link">SHOP NOW
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="arrow-icon"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SISTER RESTAURANTS
+       ============================================ -->
+  <section class="sister-section" id="sister-restaurants" aria-label="Sister Restaurants">
+    <div class="container">
+      <div class="section-header" data-animate="fade-up">
+        <span class="section-eyebrow">EXPLORE MORE</span>
+        <h2 class="section-title section-title--centered">Sister Restaurants</h2>
+      </div>
+      <div class="sister-grid">
+        <a href="#" class="sister-card" data-animate="fade-up" data-delay="0">
+          <div class="sister-card-image" style="background-image: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&q=80');">
+            <div class="sister-card-overlay">
+              <h3 class="sister-card-name">KHAO SAN ROAD</h3>
+              <span class="sister-card-type">Thai Street Food</span>
+            </div>
+          </div>
+        </a>
+        <a href="#" class="sister-card" data-animate="fade-up" data-delay="100">
+          <div class="sister-card-image" style="background-image: url('https://images.unsplash.com/photo-1552565652-a0d8f0c59eb3?w=600&q=80');">
+            <div class="sister-card-overlay">
+              <h3 class="sister-card-name">LANG DON</h3>
+              <span class="sister-card-type">Northern Thai BBQ</span>
+            </div>
+          </div>
+        </a>
+        <a href="#" class="sister-card" data-animate="fade-up" data-delay="200">
+          <div class="sister-card-image" style="background-image: url('https://images.unsplash.com/photo-1559314809-0d155014e29e?w=600&q=80');">
+            <div class="sister-card-overlay">
+              <h3 class="sister-card-name">BY PETER AHN</h3>
+              <span class="sister-card-type">Korean & Thai Fusion</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       FOOTER CONTACT HUB
+       ============================================ -->
+  <footer class="site-footer" id="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand-col">
+          <div class="footer-logo">
+            <span class="logo-rustic logo-rustic--footer">PAI</span>
+            <span class="logo-thai logo-thai--footer">อ.ปาย</span>
+          </div>
+          <p class="footer-tagline">Authentic Northern Thai Kitchen — A Michelin Guide Restaurant</p>
+          <div class="footer-social">
+            <a href="#" class="social-link" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="Twitter / X">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l11.733 16h4.267l-11.733 -16h-4.267z"/><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="TikTok">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-locations-col">
+          <div class="footer-location">
+            <h4 class="footer-location-title">Downtown</h4>
+            <p>18 Duncan Street<br>Toronto, Ontario M5H 3G8</p>
+            <a href="tel:+14169014724" class="footer-phone">+1 (416) 901-4724</a>
+          </div>
+          <div class="footer-location">
+            <h4 class="footer-location-title">Uptown</h4>
+            <p>1515 Bayview Avenue<br>Toronto, Ontario M4E 1X6</p>
+            <a href="tel:+14169014724" class="footer-phone">+1 (416) 901-4724</a>
+          </div>
+        </div>
+
+        <div class="footer-hours-col">
+          <h4 class="footer-col-title">Hours</h4>
+          <div class="footer-hours-live" id="footerHoursLive">
+            <span class="hours-dot hours-dot--open"></span>
+            <span>Today's hours: 11:45 AM – 09:30 PM</span>
+          </div>
+          <ul class="footer-hours-list">
+            <li><span>Mon – Thu</span><span>11:45 AM – 09:30 PM</span></li>
+            <li><span>Fri – Sat</span><span>11:45 AM – 10:30 PM</span></li>
+            <li><span>Sunday</span><span>12:00 PM – 09:00 PM</span></li>
+          </ul>
+        </div>
+
+        <div class="footer-newsletter-col">
+          <h4 class="footer-col-title">Stay Connected</h4>
+          <p class="newsletter-text">Join our newsletter for exclusive offers, events, and behind-the-scenes stories from PAI's kitchen.</p>
+          <form class="newsletter-form" id="newsletterForm" aria-label="Newsletter Signup">
+            <div class="newsletter-input-group">
+              <input type="email" class="newsletter-input" placeholder="Your email address" aria-label="Email address" required>
+              <button type="submit" class="newsletter-btn" aria-label="Subscribe">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+            </div>
+            <span class="newsletter-msg" id="newsletterMsg" aria-live="polite"></span>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 PAI Northern Thai Kitchen. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Accessibility</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================
+       STICKY BOTTOM UTILITY BAR
+       ============================================ -->
+  <nav class="sticky-bottom-bar" id="stickyBottomBar" aria-label="Quick Actions">
+    <button class="bottom-bar-item" data-action="order" aria-label="Order">
+      <svg class="bottom-bar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span class="bottom-bar-label">Order</span>
+    </button>
+    <button class="bottom-bar-item" data-action="reserve" aria-label="Reserve">
+      <svg class="bottom-bar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span class="bottom-bar-label">Reserve</span>
+    </button>
+    <button class="bottom-bar-item" data-action="menus" aria-label="Menus">
+      <svg class="bottom-bar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span class="bottom-bar-label">Menus</span>
+    </button>
+    <button class="bottom-bar-item" data-action="call" aria-label="Call">
+      <svg class="bottom-bar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <span class="bottom-bar-label">Call</span>
+    </button>
+    <button class="bottom-bar-item" data-action="locations" aria-label="Locations">
+      <svg class="bottom-bar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      <span class="bottom-bar-label">Locations</span>
+    </button>
+  </nav>
+
+  <!-- ============================================
+       MODALS
+       ============================================ -->
+
+  <!-- Cart / Order Modal -->
+  <div class="modal-overlay" id="cartModal" aria-hidden="true" role="dialog" aria-label="Shopping Cart">
+    <div class="modal-panel modal-panel--cart">
+      <div class="modal-header">
+        <h2 class="modal-title">Your Bag</h2>
+        <button class="modal-close" data-modal-close aria-label="Close Cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="cart-empty">
+          <svg class="cart-empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <p class="cart-empty-text">0 items in bag</p>
+          <p class="cart-empty-sub">Your cart is empty. Start exploring our menu to add delicious Northern Thai dishes!</p>
+          <a href="#menus" class="btn btn-primary btn-cart-browse" data-modal-close>BROWSE MENU</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reserve Modal -->
+  <div class="modal-overlay" id="reserveModal" aria-hidden="true" role="dialog" aria-label="Reserve a Table">
+    <div class="modal-panel modal-panel--reserve">
+      <div class="modal-header">
+        <h2 class="modal-title">Reserve a Table</h2>
+        <button class="modal-close" data-modal-close aria-label="Close Reservation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form class="reserve-form" id="reserveForm" aria-label="Reservation Form">
+          <div class="form-group">
+            <label class="form-label" for="reserveLocation">Location</label>
+            <select class="form-select" id="reserveLocation" required>
+              <option value="">Select a location</option>
+              <option value="downtown">Downtown — 18 Duncan St</option>
+              <option value="uptown">Uptown — 1515 Bayview Ave</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="reserveDate">Date</label>
+              <input type="date" class="form-input" id="reserveDate" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reserveTime">Time</label>
+              <input type="time" class="form-input" id="reserveTime" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="reserveGuests">Guests</label>
+              <select class="form-select" id="reserveGuests" required>
+                <option value="1">1 Guest</option>
+                <option value="2" selected>2 Guests</option>
+                <option value="3">3 Guests</option>
+                <option value="4">4 Guests</option>
+                <option value="5">5 Guests</option>
+                <option value="6">6+ Guests</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-reserve-submit">FIND A TABLE</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Locations Modal -->
+  <div class="modal-overlay" id="locationsModal" aria-hidden="true" role="dialog" aria-label="Our Locations">
+    <div class="modal-panel modal-panel--locations">
+      <div class="modal-header">
+        <h2 class="modal-title">Our Locations</h2>
+        <button class="modal-close" data-modal-close aria-label="Close Locations">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="location-card">
+          <div class="location-card-map" style="background-image: url('https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?w=600&q=80'); background-size: cover; background-position: center;">
+          </div>
+          <div class="location-card-info">
+            <h3 class="location-card-name">Downtown</h3>
+            <p class="location-card-address">18 Duncan Street<br>Toronto, Ontario M5H 3G8</p>
+            <a href="tel:+14169014724" class="location-card-phone">+1 (416) 901-4724</a>
+            <p class="location-card-hours">Mon–Thu: 11:45 AM – 9:30 PM<br>Fri–Sat: 11:45 AM – 10:30 PM<br>Sun: 12:00 PM – 9:00 PM</p>
+            <a href="https://maps.google.com/?q=18+Duncan+Street+Toronto" class="btn btn-primary btn-directions" target="_blank" rel="noopener">GET DIRECTIONS</a>
+          </div>
+        </div>
+        <div class="location-card">
+          <div class="location-card-map" style="background-image: url('https://images.unsplash.com/photo-1530343582010-4d2a3c334e0a?w=600&q=80'); background-size: cover; background-position: center;">
+          </div>
+          <div class="location-card-info">
+            <h3 class="location-card-name">Uptown</h3>
+            <p class="location-card-address">1515 Bayview Avenue<br>Toronto, Ontario M4E 1X6</p>
+            <a href="tel:+14169014724" class="location-card-phone">+1 (416) 901-4724</a>
+            <p class="location-card-hours">Mon–Thu: 11:45 AM – 9:30 PM<br>Fri–Sat: 11:45 AM – 10:30 PM<br>Sun: 12:00 PM – 9:00 PM</p>
+            <a href="https://maps.google.com/?q=1515+Bayview+Avenue+Toronto" class="btn btn-primary btn-directions" target="_blank" rel="noopener">GET DIRECTIONS</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
